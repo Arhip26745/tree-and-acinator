@@ -1,0 +1,113 @@
+if(symbol == '\\')
+{
+    symbol = data[position];
+
+    if(symbol == '\0')
+    {
+        errno = EINVAL;
+        return;
+    }
+
+    position++;
+
+    if(symbol == 'n')
+        symbol = '\n';
+
+    else if(symbol == 'r')
+        symbol = '\r';
+
+    else if(symbol == 't')
+        symbol = '\t';
+
+    else if(symbol != '"' && symbol != '\\')
+    {
+        errno = EINVAL;
+        return;
+    }
+}
+
+
+
+size_t length = StreamFile("tree_code.txt");
+
+if(length == SIZE_MAX)
+{
+    if(errno != ENOENT)
+    {
+        perror("tree_code.txt");
+        tree_node1 = DeleteTreeNode(tree_node1);
+        return 1;
+    }
+
+    /* Файла нет — используем созданное первоначальное дерево. */
+}
+else
+{
+    int file_descriptor = OpenReadFile("tree_code.txt");
+
+    if(file_descriptor < 0)
+    {
+        perror("tree_code.txt");
+        tree_node1 = DeleteTreeNode(tree_node1);
+        return 1;
+    }
+
+    char* data = ReadFile(length, file_descriptor);
+
+    if(data == NULL)
+    {
+        perror("ReadFile");
+        tree_node1 = DeleteTreeNode(tree_node1);
+        return 1;
+    }
+
+    char* cursor = data;
+
+    tree_node_t* loaded_tree = TreeParsPreorder(&cursor);
+
+    int read_error = errno;
+
+    if(read_error == 0)
+    {
+        while(isspace((unsigned char)*cursor))
+            cursor++;
+
+        if(*cursor != '\0' || loaded_tree == NULL)
+            read_error = EINVAL;
+    }
+
+    free(data);
+
+    if(read_error != 0)
+    {
+        DeleteTreeNode(loaded_tree);
+        tree_node1 = DeleteTreeNode(tree_node1);
+
+        errno = read_error;
+        perror("Ошибка чтения дерева");
+
+        return 1;
+    }
+
+    /* Заменяем первоначальное дерево загруженным. */
+    tree_node1 = DeleteTreeNode(tree_node1);
+    tree_node1 = loaded_tree;
+}
+
+
+        tree_node1 = DeleteTreeNode(tree_node1);
+        return 1;
+
+
+void SkipSpace(char** data_pointer)
+{
+    assert(data_pointer != NULL);
+    assert(*data_pointer != NULL);
+
+    char* data = *data_pointer;
+
+    while(isspace((unsigned char)*data))
+        data++;
+
+    *data_pointer = data;
+}

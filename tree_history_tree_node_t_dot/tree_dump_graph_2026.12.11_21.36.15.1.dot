@@ -1,0 +1,51 @@
+digraph "Arhip 2026.12.11_21.36.15"
+{
+   splines = ortho;
+   nodesep = 0.6;
+   ranksep = 1.0;
+   rankdir = TB;
+   node [shape = Mrecord; style = filled;];
+   edge [color = "#071fa7"];
+
+   V0 [label = "", shape = point, style = invis, width = 0.01, height = 0.01];
+   V1 [label = "", shape = point, style = invis, width = 0.01, height = 0.01];
+   V2 [label = "", shape = point, style = invis, width = 0.01, height = 0.01];
+   V3 [label = "", shape = point, style = invis, width = 0.01, height = 0.01];
+   V4 [label = "", shape = point, style = invis, width = 0.01, height = 0.01];
+   V0 -> V1 [style = invis];
+   V1 -> V2 [style = invis];
+   V2 -> V3 [style = invis];
+   V3 -> V4 [style = invis];
+   "V0x1047a5a30" [label = "{elem: korpus | IP:0x1047a5a30| {IP L: 0x1047a5a60 | IP R: 0x1047a5a90} | IP P: 0x0 | distance: 0}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a5a30"; V0; };
+   "V0x1047a5a30" -> "V0x1047a5a60" [xlabel = "YES"; color = "#52c325"];
+   "V0x1047a5a60" [label = "{elem: prepodavatel | IP:0x1047a5a60| {IP L: 0x1047a5ad0 | IP R: 0x1047a5b10} | IP P: 0x1047a5a30 | distance: 1}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a5a60"; V1; };
+   "V0x1047a5a60" -> "V0x1047a5ad0" [xlabel = "YES"; color = "#52c325"];
+   "V0x1047a5ad0" [label = "{elem: zhivotnoe | IP:0x1047a5ad0| {IP L: 0x1047a70a0 | IP R: 0x1047a70e0} | IP P: 0x1047a5a60 | distance: 2}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a5ad0"; V2; };
+   "V0x1047a5ad0" -> "V0x1047a70a0" [xlabel = "YES"; color = "#52c325"];
+   "V0x1047a70a0" [label = "{elem: JISJFKDSF | IP:0x1047a70a0| {IP L: 0x1047a7b50 | IP R: 0x1047a7b10} | IP P: 0x1047a5ad0 | distance: 3}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a70a0"; V3; };
+   "V0x1047a70a0" -> "V0x1047a7b50" [xlabel = "YES"; color = "#52c325"];
+   "V0x1047a7b50" [label = "{elem: kjhfsdig | IP:0x1047a7b50| {IP L: 0x0 | IP R: 0x0} | IP P: 0x1047a70a0 | distance: 4}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a7b50"; V4; };
+   "V0x1047a70a0" -> "V0x1047a7b10" [xlabel = "NO"; color = "#d22929"];
+   "V0x1047a7b10" [label = "{elem: 1.5 | IP:0x1047a7b10| {IP L: 0x0 | IP R: 0x0} | IP P: 0x1047a70a0 | distance: 4}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a7b10"; V4; };
+   "V0x1047a5ad0" -> "V0x1047a70e0" [xlabel = "NO"; color = "#d22929"];
+   "V0x1047a70e0" [label = "{elem: tarakan | IP:0x1047a70e0| {IP L: 0x0 | IP R: 0x0} | IP P: 0x1047a5ad0 | distance: 3}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a70e0"; V3; };
+   "V0x1047a5a60" -> "V0x1047a5b10" [xlabel = "NO"; color = "#d22929"];
+   "V0x1047a5b10" [label = "{elem: otlichno prepodayot algem u fpmi | IP:0x1047a5b10| {IP L: 0x0 | IP R: 0x0} | IP P: 0x1047a5a60 | distance: 2}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a5b10"; V2; };
+   "V0x1047a5a30" -> "V0x1047a5a90" [xlabel = "NO"; color = "#d22929"];
+   "V0x1047a5a90" [label = "{elem: novyy korpus | IP:0x1047a5a90| {IP L: 0x1047a7020 | IP R: 0x1047a7070} | IP P: 0x1047a5a30 | distance: 1}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a5a90"; V1; };
+   "V0x1047a5a90" -> "V0x1047a7020" [xlabel = "YES"; color = "#52c325"];
+   "V0x1047a7020" [label = "{elem: dlya zaniyatiy sportom | IP:0x1047a7020| {IP L: 0x0 | IP R: 0x0} | IP P: 0x1047a5a90 | distance: 2}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a7020"; V2; };
+   "V0x1047a5a90" -> "V0x1047a7070" [xlabel = "NO"; color = "#d22929"];
+   "V0x1047a7070" [label = "{elem: yarkie steny | IP:0x1047a7070| {IP L: 0x0 | IP R: 0x0} | IP P: 0x1047a5a90 | distance: 2}"; fillcolor = "#f2f3e8"; color = "#585114"];
+   { rank = same; "V0x1047a7070"; V2; };
+}
